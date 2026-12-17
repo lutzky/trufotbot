@@ -161,7 +161,7 @@ pub async fn autocomplete(storage: Storage, query: &str) -> Result<Vec<String>> 
 
     let mut last_doses = get_last_doses(storage).await?;
 
-    last_doses.sort_by_key(|dose_info| dose_info.score(&query));
+    last_doses.sort_by_cached_key(|dose_info| dose_info.score(&query));
 
     let result = last_doses
         .iter()
